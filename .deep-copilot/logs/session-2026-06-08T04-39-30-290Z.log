@@ -1,0 +1,6 @@
+[2026-06-08T04:39:30.290Z] [INIT] Deep Copilot debug log started. file=d:\rag_system\RAG_SYSTEM1\.deep-copilot\logs\session-2026-06-08T04-39-30-290Z.log
+[2026-06-08T04:39:30.290Z] [ACTIVATE] {"version":"0.43.1"}
+[2026-06-08T04:39:30.291Z] [PROVIDERS_LOADED] {"count":4,"ids":["anthropic","custom","deepseek","openai"]}
+[2026-06-08T04:39:30.291Z] [TERMINAL_MONITOR_STARTED] {}
+[2026-06-08T04:39:30.291Z] [STATUSBAR_REGISTERED] {"id":"deepseekAgent.statusBar"}
+[2026-06-08T04:39:30.292Z] [INLINE_COMPLETION_REGISTERED]

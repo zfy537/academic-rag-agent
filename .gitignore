@@ -1,0 +1,20 @@
+# 1. 绝对不能泄露的机密文件
+.env
+
+# 2. 体积庞大的向量数据库
+chroma_db/
+
+# 3. 原始数据和解析产物（视情况保留，通常建议忽略以防仓库过大）
+data/
+data_md/
+
+# 4. Python 运行时的垃圾文件
+__pycache__/
+*.pyc
+.ipynb_checkpoints/
+
+# 5. 虚拟环境（如果你在这个文件夹里建了 venv）
+env/
+venv/
+mineru_env/
+rag_qa/

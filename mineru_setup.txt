@@ -1,0 +1,44 @@
+# MinerU 安装与使用步骤
+
+## 1. 创建 conda 环境 (Python 3.10)
+```powershell
+conda create -n mineru python=3.10 -y
+```
+
+## 2. 安装 MinerU (核心 + pipeline 后端) - 推荐用 uv
+```powershell
+# 先装 uv (更快)
+D:\Anaconda\envs\mineru\python.exe -m pip install uv
+
+# 用 uv 安装 MinerU 核心
+D:\Anaconda\envs\mineru\python.exe -m uv pip install -U "mineru[core]" --system
+```
+
+如果 uv 卡住，可以换 pip + 默认源:
+```powershell
+D:\Anaconda\envs\mineru\python.exe -m pip install "mineru[core]"
+```
+
+## 3. 设置 HuggingFace 国内镜像 (绕过 GFW)
+```powershell
+# 每次运行前设置, 或者在 系统环境变量 中永久设置
+$env:HF_ENDPOINT = "https://hf-mirror.com"
+```
+
+## 4. 转换命令 (pipeline 模式 - CPU/GPU 通用)
+```powershell
+# 设置镜像 + 运行
+$env:HF_ENDPOINT = "https://hf-mirror.com"
+mineru -p <PDF路径或目录> -o <输出目录> -b pipeline
+```
+
+## 5. 批量转换脚本 (pdf_markdown.py)
+```python
+# 把 data/ 下所有 PDF 转成 Markdown 到 data_md/
+python pdf_markdown.py
+```
+
+注意:
+- 首次运行会自动下载模型 (~1.1GB) 到 C:\Users\<用户名>\.cache\huggingface\hub
+- pipeline 后端支持 CPU/GPU, 模型已下载后离线也能跑
+- RTX 4060 (8GB VRAM) 用 pipeline 模式完全够用
